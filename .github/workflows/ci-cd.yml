@@ -1,4 +1,4 @@
-name: CI
+name: TH05 CI-CD
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  test:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -24,4 +24,24 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run pytest
-        run: pytest -q
+        run: python -m pytest -q
+
+  cd-demo:
+    needs: ci
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build and start services
+        run: docker compose up -d --build
+
+      - name: Run smoke test
+        run: |
+          sleep 5
+          python smoke.py
+
+      - name: Stop and clean containers
+        if: always()
+        run: docker compose down -v
