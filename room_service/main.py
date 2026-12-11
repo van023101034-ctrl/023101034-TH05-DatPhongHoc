@@ -5,6 +5,7 @@ app = FastAPI(title="Room Service")
 ROOMS = [
     {"maPhong": "A101", "tenPhong": "Phòng A101", "sucChua": 40},
     {"maPhong": "A102", "tenPhong": "Phòng A102", "sucChua": 20},
+    {"maPhong": "B201", "tenPhong": "Phòng A102", "sucChua": 35},
 ]
 
 @app.get("/health")
