@@ -40,3 +40,11 @@ def test_time():
     data = payload()
     data["ketThuc"] = data["batDau"]
     assert client.post("/bookings", json=data).status_code == 400
+from fastapi.testclient import TestClient
+from room_service.main import app as room_app
+
+def test_room_b201_capacity():
+    client = TestClient(room_app)
+    res = client.get("/rooms/B201")
+    assert res.status_code == 200
+    assert res.json()["sucChua"] == 35
