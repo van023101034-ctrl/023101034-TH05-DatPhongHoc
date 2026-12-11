@@ -1,0 +1,16 @@
+services:
+  room-service:
+    build: .
+    command: uvicorn room_service.main:app --host 0.0.0.0 --port 8001
+    ports:
+      - "8001:8001"
+
+  booking-service:
+    build: .
+    command: uvicorn booking_service.main:app --host 0.0.0.0 --port 8002
+    environment:
+      - ROOM_SERVICE_URL=http://room-service:8001
+    ports:
+      - "8002:8002"
+    depends_on:
+      - room-service
